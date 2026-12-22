@@ -2,35 +2,36 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EVENTS, DEFY_EDITIONS } from '../data/clubData';
-import { IconRocket, IconBolt, IconTicket, IconHammer, IconMic } from './Icons';
-import gallery01 from '../assets/gallery/event-01.jpg';
-import gallery02 from '../assets/gallery/event-02.jpg';
-import gallery03 from '../assets/gallery/event-03.jpg';
-import gallery04 from '../assets/gallery/event-04.jpg';
-import gallery05 from '../assets/gallery/event-05.jpg';
-import gallery06 from '../assets/gallery/event-06.jpg';
-import gallery07 from '../assets/gallery/event-07.jpg';
-import gallery08 from '../assets/gallery/event-08.jpg';
-import gallery09 from '../assets/gallery/event-09.jpg';
-import gallery10 from '../assets/gallery/event-10.jpg';
-import gallery11 from '../assets/gallery/event-11.jpg';
-import gallery12 from '../assets/gallery/event-12.jpg';
-import gallery13 from '../assets/gallery/event-13.jpg';
-import gallery14 from '../assets/gallery/event-14.jpg';
+import g01 from '../assets/gallery/event-01.jpg';
+import g02 from '../assets/gallery/event-02.jpg';
+import g03 from '../assets/gallery/event-03.jpg';
+import g04 from '../assets/gallery/event-04.jpg';
+import g05 from '../assets/gallery/event-05.jpg';
+import g06 from '../assets/gallery/event-06.jpg';
+import g07 from '../assets/gallery/event-07.jpg';
+import g08 from '../assets/gallery/event-08.jpg';
+import g09 from '../assets/gallery/event-09.jpg';
+import g10 from '../assets/gallery/event-10.jpg';
+import g11 from '../assets/gallery/event-11.jpg';
+import g12 from '../assets/gallery/event-12.jpg';
+import g13 from '../assets/gallery/event-13.jpg';
+import g14 from '../assets/gallery/event-14.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Event Highlights — a draggable, infinitely-looping filmstrip.
-// The track is rendered three times back to back; an animation frame loop
-// nudges scrollLeft along continuously and silently wraps it back into the
-// middle copy whenever it drifts into the first or last copy, so the strip
-// never visibly "ends" whether it's auto-scrolling or being dragged.
-const GALLERY_IMAGES = [
-  gallery01, gallery02, gallery03, gallery04, gallery05, gallery06, gallery07,
-  gallery08, gallery09, gallery10, gallery11, gallery12, gallery13, gallery14,
+// Polaroid filmstrip. `portrait` just picks the frame shape (sizes are fixed in CSS
+// so the loop width is known before the images load). Reorder or delete freely.
+const GALLERY = [
+  { src: g02 }, { src: g12 }, { src: g13, portrait: true }, { src: g14 },
+  { src: g08, portrait: true }, { src: g03 }, { src: g09 }, { src: g11, portrait: true },
+  { src: g10, portrait: true }, { src: g07 },
+  { src: g01, portrait: true }, { src: g04, portrait: true },
+  { src: g05, portrait: true }, { src: g06, portrait: true },
 ];
 
-function EventGallery({ images }) {
+// Draggable, infinitely looping strip: the set is rendered three times and the
+// scroll position silently wraps into the middle copy.
+function EventGallery({ items }) {
   const wrapRef = useRef(null);
   const trackRef = useRef(null);
   const dragging = useRef(false);
@@ -48,12 +49,9 @@ function EventGallery({ images }) {
     measure();
     wrap.scrollLeft = setWidth.current;
 
-    const AUTO_SPEED = 0.55; // px per frame
-
+    const AUTO_SPEED = 0.55;
     const loop = () => {
-      if (!dragging.current) {
-        wrap.scrollLeft += AUTO_SPEED;
-      }
+      if (!dragging.current) wrap.scrollLeft += AUTO_SPEED;
       const w = setWidth.current;
       if (w > 0) {
         if (wrap.scrollLeft >= w * 2) wrap.scrollLeft -= w;
@@ -63,24 +61,22 @@ function EventGallery({ images }) {
     };
     rafId.current = requestAnimationFrame(loop);
 
-    const onResize = () => measure();
-    window.addEventListener('resize', onResize);
-
+    window.addEventListener('resize', measure);
     return () => {
       cancelAnimationFrame(rafId.current);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', measure);
     };
   }, []);
 
-  const beginDrag = (clientX) => {
+  const beginDrag = (x) => {
     dragging.current = true;
-    startX.current = clientX;
+    startX.current = x;
     startScroll.current = wrapRef.current.scrollLeft;
     wrapRef.current.classList.add('dragging');
   };
-  const moveDrag = (clientX) => {
+  const moveDrag = (x) => {
     if (!dragging.current) return;
-    wrapRef.current.scrollLeft = startScroll.current - (clientX - startX.current);
+    wrapRef.current.scrollLeft = startScroll.current - (x - startX.current);
   };
   const endDrag = () => {
     dragging.current = false;
@@ -100,9 +96,9 @@ function EventGallery({ images }) {
       onTouchEnd={endDrag}
     >
       <div className="gallery-track" ref={trackRef}>
-        {[...images, ...images, ...images].map((src, i) => (
-          <div className="gallery-item" key={i}>
-            <img src={src} alt="" draggable={false} loading="lazy" />
+        {[...items, ...items, ...items].map((it, i) => (
+          <div className={`gallery-item ${it.portrait ? 'portrait' : 'landscape'}`} key={i}>
+            <img src={it.src} alt="" draggable={false} loading="lazy" />
           </div>
         ))}
       </div>
@@ -130,7 +126,6 @@ export default function Events() {
 
   return (
     <section className="events-section container" ref={sectionRef}>
-      {/* Page Hero */}
       <div className="page-hero">
         <span className="section-tag reveal-up">Events</span>
         <h1 className="page-hero-title reveal-up">What We <em>Run</em></h1>
@@ -139,30 +134,25 @@ export default function Events() {
         </p>
       </div>
 
-      {/* Stats Banner — figures derived from the editions and lineup listed on this site */}
       <div className="stats-banner reveal-up">
-        <div className="stat-block featured">
-          <span className="stat-icon"><IconRocket /></span>
+        <div className="stat-block">
           <div className="stat-number">{DEFY_EDITIONS.length}</div>
           <div className="stat-label">DeFy Editions</div>
           <div className="stat-desc">Three years of BiC's flagship Web3 × entrepreneurship hackathon.</div>
         </div>
         <div className="stat-block">
-          <span className="stat-icon"><IconBolt /></span>
           <div className="stat-number">24<sup>h</sup></div>
           <div className="stat-label">Build Sprint</div>
           <div className="stat-desc">The onsite round at DeFy runs a full 24 hours, start to finish.</div>
         </div>
         <div className="stat-block">
-          <span className="stat-icon"><IconTicket /></span>
           <div className="stat-number">{EVENTS.technovit.length}</div>
           <div className="stat-label">TechnoVIT '26 Events</div>
           <div className="stat-desc">Flagship entries in this year's TechnoVIT lineup.</div>
         </div>
       </div>
 
-      {/* TechnoVIT Section */}
-      <h2 className="page-hero-title reveal-up" style={{ fontSize: 'clamp(30px,4vw,48px)', marginBottom: 28 }}>
+      <h2 className="page-hero-title reveal-up" style={{ fontSize: 'clamp(42px,5.4vw,80px)', marginBottom: 26 }}>
         TechnoVIT <em>'26</em>
       </h2>
       <div className="events-main-grid reveal-up">
@@ -178,15 +168,13 @@ export default function Events() {
         ))}
       </div>
 
-      {/* What to Expect — Feature Cards */}
-      <div className="feature-grid feature-grid-3 reveal-up" style={{ marginBottom: 80 }}>
+      <div className="feature-grid feature-grid-3 reveal-up" style={{ marginBottom: 56 }}>
         {[
-          { tag: 'Hackathon', icon: IconHammer, title: 'DeFy', body: "Our flagship. An online ideation round, then a 24-hour onsite build and a top-nine pitch finale." },
-          { tag: 'Event', icon: IconTicket, title: 'Clash Royale', body: 'Build your deck. Master your strategy, outplay your opponents, and claim victory in the arena.' },
-          { tag: 'Pitch', icon: IconMic, title: 'Ridiculous Pitches', body: 'Put your ideas to the test. Build the pitch, refine your vision, and take on the challenge of innovation.' },
+          { tag: 'Hackathon', title: 'DeFy', body: 'Our flagship. An online ideation round, then a 24-hour onsite build and a top-ten pitch finale.' },
+          { tag: 'Event', title: 'Clash Royale', body: 'Build your deck. Master your strategy, outplay your opponents, and claim victory in the arena.' },
+          { tag: 'Pitch', title: 'Ridiculous Pitches', body: 'Put your ideas to the test. Build the pitch, refine your vision, and take on the challenge of innovation.' },
         ].map((d, i) => (
-          <div key={i} className={`feature-card ${i === 0 ? 'dark-amber' : ''} reveal-up`}>
-            <d.icon style={{ width: 28, height: 28, marginBottom: 14 }} />
+          <div key={i} className="feature-card">
             <div className="fc-eyebrow">{d.tag}</div>
             <div className="fc-title">{d.title}</div>
             <div className="fc-body">{d.body}</div>
@@ -194,19 +182,16 @@ export default function Events() {
         ))}
       </div>
 
-      {/* Event Highlights — draggable, infinite-loop gallery */}
-      <div className="reveal-up" style={{ marginBottom: 28 }}>
+      <div className="reveal-up" style={{ marginBottom: 10 }}>
         <span className="section-tag">Gallery</span>
-        <h2 className="page-hero-title" style={{ fontSize: 'clamp(30px,4vw,48px)' }}>
+        <h2 className="page-hero-title" style={{ fontSize: 'clamp(42px,5.4vw,80px)' }}>
           Event <em>Highlights</em>
         </h2>
-        <p className="page-hero-sub" style={{ marginTop: 12 }}>
+        <p className="page-hero-sub" style={{ marginTop: 14 }}>
           A glimpse into the moments, ideas, and experiences that made our events memorable.
         </p>
       </div>
-      <div className="reveal-up">
-        <EventGallery images={GALLERY_IMAGES} />
-      </div>
+      <EventGallery items={GALLERY} />
     </section>
   );
 }

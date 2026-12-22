@@ -1,0 +1,173 @@
+/* ============================================================
+   BiC — "Lamplight" design layer
+   Shared pieces: type tokens, grain, logo wordmark, nav, buttons,
+   front-page hero text, ticker, footer.
+   Palette is unchanged — see :root in index.css.
+   ============================================================ */
+
+:root {
+  --serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --sans:  'Figtree Variable', 'Figtree', system-ui, sans-serif;
+  --hand:  'Kalam', 'Segoe Print', cursive;
+  --wordmark: 'Syne', system-ui, sans-serif;
+  --line: rgba(242, 240, 236, 0.14);
+}
+
+/* Film grain: makes the page feel printed rather than rendered. */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 1200; pointer-events: none; opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .75  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ── THE LOGO — one wordmark, used everywhere ─────────────── */
+.wm, .nav-logo, .hero-title, .footer-wm {
+  font-family: var(--wordmark); font-weight: 800; line-height: 1; letter-spacing: -0.02em;
+  background: linear-gradient(165deg, #fff 0%, var(--amber-2) 45%, var(--amber) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+
+/* ── MARKER + HANDWRITING (used by the page headings) ─────── */
+.mk { position: relative; display: inline-block; font-style: italic; z-index: 0; white-space: nowrap; }
+.mk::before {
+  content: ''; position: absolute; left: -0.06em; right: -0.08em; bottom: -0.02em; height: 0.24em; z-index: -1;
+  background: var(--amber); transform: rotate(-1.4deg);
+  border-radius: 0.3em 0.6em 0.3em 0.7em / 0.6em 0.3em 0.6em 0.3em;
+}
+.hand-tag { font-family: var(--hand); font-size: 22px; color: var(--amber); display: inline-block; transform: rotate(-1.5deg); }
+
+/* ── NAVBAR ───────────────────────────────────────────────── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.navbar.scrolled {
+  background: rgba(5, 5, 8, 0.82); border-bottom-color: var(--line);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: 30px; padding-bottom: 30px; transition: padding 0.3s;
+}
+.navbar.scrolled .nav-inner { padding-top: 14px; padding-bottom: 14px; }
+.nav-logo { font-size: 36px; letter-spacing: 0; background-color: transparent; border: 0; cursor: pointer; padding: 0; }
+.nav-links { display: flex; align-items: center; gap: 38px; }
+.nav-link {
+  position: relative; padding: 4px 0; background: none; border: 0; cursor: pointer;
+  font-family: var(--sans); font-size: 16px; font-weight: 500; color: var(--txt-2);
+  transition: color 0.2s;
+}
+.nav-link:hover, .nav-link.active { color: var(--txt); }
+.nav-link.active::after {
+  content: ''; position: absolute; left: -2px; right: -2px; bottom: -5px; height: 7px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M1 5 C 20 1, 35 7, 52 4 S 85 2, 99 5' fill='none' stroke='%23f5a623' stroke-width='3' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat;
+}
+.nav-link:focus-visible, .nav-logo:focus-visible, .btn:focus-visible, .btn-link:focus-visible, .footer-social-link:focus-visible {
+  outline: 2px solid var(--amber); outline-offset: 6px; border-radius: 3px;
+}
+@media (max-width: 700px) {
+  .nav-inner { padding-top: 18px; padding-bottom: 18px; }
+  .nav-logo { font-size: 26px; }
+  .nav-links { gap: 18px; }
+  .nav-link { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .nav-links { gap: 12px; }
+  .nav-link { font-size: 13px; }
+}
+
+/* ── BUTTONS ──────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  font-family: var(--sans); font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 6px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-amber { background: var(--amber); color: #1a1004; box-shadow: 0 4px 0 #a86a0a; }
+.btn-amber:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 #a86a0a; }
+.btn-amber:active { transform: translateY(3px);  box-shadow: 0 1px 0 #a86a0a; }
+.btn-link {
+  background: none; border: 0; border-bottom: 2px solid var(--line); padding: 0 0 4px; cursor: pointer;
+  font-family: var(--sans); font-weight: 600; font-size: 17px; color: var(--txt);
+  transition: border-color 0.2s;
+}
+.btn-link:hover { border-bottom-color: var(--amber); }
+
+/* ── FRONT PAGE HERO (3D bulb scene itself is untouched) ──── */
+/* Text is placed in vh so the title always sits ABOVE the filament
+   (which lives at ~41–56vh) and the subtitle BELOW it. */
+.hero-stage { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
+.hero-canvas-container { position: absolute; inset: 0; z-index: 1; }
+.hero-canvas { width: 100%; height: 100%; display: block; }
+.hero-content {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 18.5vh 20px 0;
+}
+.hero-eyebrow {
+  font-family: var(--hand); font-size: clamp(18px, 1.7vw, 24px); line-height: 1.4;
+  color: var(--amber); transform: rotate(-2deg); margin-bottom: 14px;
+}
+.hero-title {
+  font-size: clamp(64px, min(14vw, 20vh), 180px); line-height: 0.9; letter-spacing: -0.03em;
+  filter: drop-shadow(0 0 50px rgba(245, 166, 35, 0.25));
+}
+/* Subtitle + buttons start at 58vh, just under the filament's lowest swing. */
+.hero-lower {
+  position: absolute; left: 0; right: 0; top: 58vh; z-index: 2; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px;
+}
+.hero-subtitle {
+  font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--txt);
+  font-size: clamp(20px, 2.6vw, 36px); font-variation-settings: 'opsz' 48, 'SOFT' 100;
+  margin: 0 0 36px;
+}
+.hero-cta { display: flex; gap: 30px; align-items: center; justify-content: center; flex-wrap: wrap; pointer-events: all; }
+.hero-scroll-hint {
+  position: absolute; left: 0; right: 0; bottom: 34px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-family: var(--hand); font-size: 20px; color: var(--txt-3);
+}
+.hero-scroll-hint svg { animation: scrollNudge 2s ease-in-out infinite; }
+@keyframes scrollNudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .hero-scroll-hint svg { animation: none; } }
+@media (max-height: 640px) { .hero-scroll-hint { display: none; } }
+
+/* ── TICKER ───────────────────────────────────────────────── */
+.ticker-wrap { overflow: hidden; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); padding: 20px 0; }
+.ticker-inner { display: flex; width: max-content; animation: tickerScroll 40s linear infinite; }
+.ticker-item {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.8vw, 26px); color: var(--txt-2);
+  font-variation-settings: 'opsz' 36, 'SOFT' 100;
+}
+.ticker-item::after { content: '✺'; font-style: normal; font-size: 0.8em; color: var(--amber); margin: 0 26px; }
+.ticker-item-accent { color: var(--txt); }
+@keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-inner { animation: none; } }
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+.site-footer { border-top: 1px solid var(--line); margin-top: 70px; }
+.footer-inner {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  padding-top: clamp(48px, 6vw, 70px); padding-bottom: 8px;
+}
+.footer-lead { display: flex; flex-direction: column; gap: 8px; }
+.footer-eyebrow { font-family: var(--hand); font-size: 22px; color: var(--amber); transform: rotate(-1.5deg); align-self: flex-start; }
+.footer-brand { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
+.footer-wm { font-size: clamp(44px, 6vw, 68px); }
+.footer-vit {
+  font-family: var(--serif); font-weight: 500; color: var(--txt); letter-spacing: -0.02em;
+  font-size: clamp(28px, 3.4vw, 46px); font-variation-settings: 'opsz' 72, 'SOFT' 100;
+}
+.footer-tagline { font-family: var(--sans); font-size: 16px; color: var(--txt-2); margin-top: 6px; }
+.footer-socials { display: flex; gap: 34px; flex-wrap: wrap; }
+.footer-social-link {
+  font-family: var(--sans); font-weight: 600; font-size: 18px; color: var(--txt); text-decoration: none;
+  border-bottom: 2px solid var(--amber); padding-bottom: 3px; transition: color 0.2s;
+}
+.footer-social-link:hover { color: var(--amber-2); }
+.footer-base {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-top: 56px; padding-bottom: 32px; font-family: var(--sans); font-size: 14px; color: var(--txt-3);
+}

@@ -64,12 +64,6 @@ export default function App() {
     setActivePage(page);
     window.location.hash = page;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    const island = document.getElementById('island');
-    if (island) {
-      island.classList.remove('squish');
-      void island.offsetWidth;
-      island.classList.add('squish');
-    }
   };
 
   return (

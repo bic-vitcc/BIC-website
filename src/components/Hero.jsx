@@ -186,13 +186,20 @@ export default function Hero({ onNavigate }) {
       <div className="hero-content">
         <p className="hero-eyebrow">VIT Chennai · EST. 2023</p>
         <h1 className="hero-title">BiC</h1>
+      </div>
+      <div className="hero-lower">
         <p className="hero-subtitle">Business Innovation Community</p>
         <div className="hero-cta">
           <button className="btn btn-amber" onClick={() => onNavigate('defy')}>Explore DeFy ↗</button>
-          <button className="btn btn-ghost" onClick={() => onNavigate('events')}>Upcoming Events</button>
+          <button className="btn-link" onClick={() => onNavigate('events')}>Upcoming Events</button>
         </div>
       </div>
-      <div className="hero-scroll-hint">scroll</div>
+      <div className="hero-scroll-hint" aria-hidden="true">
+        scroll
+        <svg width="22" height="40" viewBox="0 0 28 44" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M14 2 C 8 14, 20 22, 14 40 M7 32 L14 41 L21 31" />
+        </svg>
+      </div>
     </section>
   );
 }

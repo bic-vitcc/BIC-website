@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { POSTS, SOCIALS } from '../data/clubData';
+import groupPhoto from '../assets/gallery/event-03.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,20 +31,17 @@ export default function Posts() {
 
   return (
     <section className="posts-section container" ref={sectionRef}>
-      {/* Page Hero */}
       <div className="page-hero">
         <span className="section-tag reveal-up">Library</span>
-        <h1 className="page-hero-title reveal-up">Learn From<br />The <em>Builders</em></h1>
-        <p className="page-hero-sub reveal-up">
-          Guides, explainers and write-ups from the club.
-        </p>
+        <h1 className="page-hero-title reveal-up">Learn From The <em>Builders</em></h1>
+        <p className="page-hero-sub reveal-up">Guides, explainers and write-ups from the club.</p>
       </div>
 
       {hasPosts ? (
         <div className="posts-grid">
           {POSTS.map((post, i) => (
             <article key={i} className="post-card reveal-up" onClick={() => setOpen(i)}>
-              <div style={{ display: 'flex', alignItems: 'center', marginBottom: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center' }}>
                 <span className="post-tag">{post.tag}</span>
                 <span className="post-min">{post.min}</span>
               </div>
@@ -54,33 +52,30 @@ export default function Posts() {
           ))}
         </div>
       ) : (
-        /* No articles hosted here yet — point people at the real publication. */
-        <div className="wide-card amber-glow reveal-up">
-          <div className="section-tag">↯ Read our writing</div>
-          <div className="fc-title" style={{ fontSize: 'clamp(26px,3.5vw,40px)', marginTop: 12 }}>
-            BiC on Medium
+        <div className="library-feature">
+          <div className="paper-note reveal-up">
+            <span className="tape" />
+            <span className="section-tag">↯ Read our writing</span>
+            <div className="paper-title">BiC on Medium</div>
+            <p>
+              Everything the club publishes — event recaps, explainers and member write-ups — lives on our
+              Medium publication.
+            </p>
+            {MEDIUM && (
+              <a className="inline-link" href={MEDIUM.href} target="_blank" rel="noopener noreferrer">
+                Read on Medium ↗
+              </a>
+            )}
           </div>
-          <p style={{ color: 'var(--txt-2)', fontSize: 16, lineHeight: 1.65, maxWidth: '52ch', marginTop: 14 }}>
-            Everything the club publishes — event recaps, explainers and member write-ups — lives on our
-            Medium publication.
-          </p>
-          {MEDIUM && (
-            <a
-              className="inline-link"
-              href={MEDIUM.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ marginTop: 20, display: 'inline-block' }}
-            >
-              Read on Medium ↗
-            </a>
-          )}
+          <figure className="polaroid reveal-up">
+            <span className="tape" />
+            <img src={groupPhoto} alt="The BiC team at an event" />
+          </figure>
         </div>
       )}
 
-      {/* Inline Feature Cards */}
-      <div className="feature-grid feature-grid-2 reveal-up" style={{ marginTop: 80 }}>
-        <div className="feature-card dark-amber">
+      <div className="feature-grid feature-grid-2 reveal-up">
+        <div className="feature-card">
           <div className="fc-eyebrow">Want to write?</div>
           <div className="fc-title">Share Your Knowledge</div>
           <div className="fc-body">
@@ -88,36 +83,23 @@ export default function Posts() {
             team and we'll publish it.
           </div>
         </div>
-        <div className="feature-card dark-violet">
-          <div className="fc-eyebrow violet">Get Updates</div>
+        <div className="feature-card">
+          <div className="fc-eyebrow">Get Updates</div>
           <div className="fc-title">Follow BiC Socials</div>
           <div className="fc-body">
             New articles, event announcements and recruitment drops go out on{' '}
             {INSTAGRAM ? (
-              <a
-                href={INSTAGRAM.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--violet)', textDecoration: 'none', borderBottom: '1px solid rgba(139,92,246,0.4)', paddingBottom: 1, cursor: 'pointer' }}
-              >
-                @bic_vitc
-              </a>
-            ) : (
-              <span style={{ color: 'var(--violet)' }}>@bic_vitc</span>
-            )}{' '}
+              <a className="inline-link" href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer">@bic_vitc</a>
+            ) : '@bic_vitc'}{' '}
             first.
           </div>
         </div>
       </div>
 
-      {/* Modal */}
       {open !== null && POSTS[open] && (
         <div className="post-modal-overlay" onClick={() => setOpen(null)}>
           <div className="post-modal" onClick={e => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setOpen(null)}>
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-              Close
-            </button>
+            <button className="modal-close" onClick={() => setOpen(null)}>Close</button>
             <div className="modal-tag">{POSTS[open].tag}</div>
             <h2 className="modal-title">{POSTS[open].title}</h2>
             <div className="modal-meta">{POSTS[open].min}</div>
