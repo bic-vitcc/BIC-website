@@ -1,5 +1,5 @@
 // Library posts. Empty until real, club-written articles are added here.
-// BiC's actual writing lives on Medium — the Library page links there when this is empty.
+// BIC's actual writing lives on Medium — the Library page links there when this is empty.
 // To add one: { tag, min, title, excerpt, body } — body is an HTML string.
 export const POSTS = [];
 
@@ -110,13 +110,13 @@ export const EVENTS = {
       title: "Title under wraps",
       lead: "Daksh",
       blurb: "Scope locked, name pending — details drop here first.",
-      chips: ["TechnoVIT '26", "Flagship"]
+      chips: ["Vibrance '27", "Flagship"]
     },
     {
       title: "Title under wraps",
       lead: "Sharan",
       blurb: "Scope locked, name pending — details drop here first.",
-      chips: ["TechnoVIT '26", "Flagship"]
+      chips: ["Vibrance '27", "Flagship"]
     }
   ]
 };

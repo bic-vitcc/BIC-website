@@ -745,3 +745,60 @@ button { font: inherit; }
   .stat-desc { font-size: 15px; }
   .void-blurb, .edition-theme { font-size: 16px; }
 }
+
+/* ============================================================
+   CLEANUP — no italics, straight nav underline, no navbar edge
+   ============================================================ */
+*, *::before, *::after { font-style: normal !important; }
+.hero-scroll-hint { display: none; }
+
+/* straight amber underline under the active tab */
+.nav-pill::after {
+  left: 0; right: 0; bottom: -7px; height: 3px; border-radius: 3px;
+  background: var(--amber);
+}
+
+/* navbar: soft blur that fades out, so there's no hard edge or dark line */
+.navbar { background: none; }
+.navbar::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(14,14,16,0.6);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+/* ── EXPLICIT DARK BACKGROUND (never falls back to white) ── */
+html { background: var(--void); color-scheme: dark; }
+.hero-stage { background: transparent; }
+.hero-canvas { background: transparent; }
+
+/* ── ONE PHOTO SIZE FOR BOARD + DEPARTMENT LEADS ─────────── */
+:root { --team-photo-w: clamp(250px, 23vw, 350px); }
+.board-grid { grid-template-columns: repeat(3, var(--team-photo-w)); justify-content: space-between; }
+.board-card { width: var(--team-photo-w); }
+.board-photo { width: 100%; aspect-ratio: 4 / 5; border-width: 9px; }
+.dept-lead { flex-direction: column; align-items: flex-start; gap: 18px; }
+.dept-lead-photo {
+  width: var(--team-photo-w); height: auto; aspect-ratio: 4 / 5;
+  border: 9px solid var(--paper); object-fit: cover; object-position: 50% 12%; rotate: 1.4deg;
+}
+@media (max-width: 900px) {
+  .board-grid { grid-template-columns: 1fr; justify-items: start; }
+}
+
+/* ── CORE: board + department leads together, one photo size ── */
+.core-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 46px 64px; }
+.core-card { display: flex; align-items: center; gap: 30px; }
+.core-photo {
+  flex: 0 0 auto; width: 156px; height: 156px; overflow: hidden; background: #000;
+  border: 6px solid var(--paper); box-shadow: 0 14px 30px rgba(0,0,0,0.5); rotate: -1.6deg;
+}
+.core-card:nth-child(even) .core-photo { rotate: 1.6deg; }
+.core-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
+.core-name { font-family: var(--disp); font-weight: 800; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.1; color: var(--txt); }
+.core-role { font-family: var(--script); font-size: 27px; font-weight: 600; color: var(--amber); margin-top: 2px; }
+.core-desc { margin-top: 10px; font-size: 17px; line-height: 1.55; color: var(--txt-2); max-width: 42ch; }
+.core-desc b { color: var(--txt); font-weight: 700; }
+@media (max-width: 900px) { .core-grid { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 480px) { .core-card { flex-direction: column; align-items: flex-start; gap: 16px; } }

@@ -7,7 +7,6 @@ import groupPhoto from '../assets/gallery/event-03.jpg';
 gsap.registerPlugin(ScrollTrigger);
 
 const MEDIUM = SOCIALS.find(s => s.label === 'Medium');
-const INSTAGRAM = SOCIALS.find(s => s.label === 'Instagram');
 
 export default function Posts() {
   const [open, setOpen] = useState(null);
@@ -73,28 +72,6 @@ export default function Posts() {
           </figure>
         </div>
       )}
-
-      <div className="feature-grid feature-grid-2 reveal-up">
-        <div className="feature-card">
-          <div className="fc-eyebrow">Want to write?</div>
-          <div className="fc-title">Share Your Knowledge</div>
-          <div className="fc-body">
-            Got a lesson learned, a project walkthrough, or advice for freshers? Pitch it to the content
-            team and we'll publish it.
-          </div>
-        </div>
-        <div className="feature-card">
-          <div className="fc-eyebrow">Get Updates</div>
-          <div className="fc-title">Follow BiC Socials</div>
-          <div className="fc-body">
-            New articles, event announcements and recruitment drops go out on{' '}
-            {INSTAGRAM ? (
-              <a className="inline-link" href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer">@bic_vitc</a>
-            ) : '@bic_vitc'}{' '}
-            first.
-          </div>
-        </div>
-      </div>
 
       {open !== null && POSTS[open] && (
         <div className="post-modal-overlay" onClick={() => setOpen(null)}>

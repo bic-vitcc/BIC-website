@@ -31,7 +31,7 @@ const BOARD = OFFICE_BEARERS
 const DEPT_INFO = {
   Events: {
     title: 'Make it Happen',
-    body: 'Coordinate DeFy, TechnoVIT and every BiC event from logistics to execution.',
+    body: 'Coordinate DeFy, Vibrance and every BIC event from logistics to execution.',
   },
   Curation: {
     title: 'Case Studies & Content',
@@ -39,7 +39,7 @@ const DEPT_INFO = {
   },
   Design: {
     title: 'Visual Identity',
-    body: 'Own the look of BiC — from social assets to event branding. If it looks good, they made it.',
+    body: 'Own the look of BIC — from social assets to event branding. If it looks good, they made it.',
   },
   'R&D': {
     title: 'Research & Deep Dives',
@@ -47,7 +47,7 @@ const DEPT_INFO = {
   },
   Software: {
     title: 'Build & Ship',
-    body: 'Build projects, maintain the club website, and develop tools that make BiC run better.',
+    body: 'Build projects, maintain the club website, and develop tools that make BIC run better.',
   },
 };
 
@@ -63,9 +63,16 @@ const DEPT_PHOTOS = {
 const leadsFor = (dept) => CURRENT.filter((p) => p.role === `${dept} Lead`);
 const DEPARTMENTS = Object.keys(DEPT_INFO).filter((d) => leadsFor(d).length > 0);
 
+// Core = the board followed by every department lead, all in one group.
+const CORE = [
+  ...BOARD.map((p) => ({ person: p, photo: BOARD_PHOTOS[p.name], info: null })),
+  ...DEPARTMENTS.flatMap((d) =>
+    leadsFor(d).map((p) => ({ person: p, photo: DEPT_PHOTOS[d], info: DEPT_INFO[d] }))
+  ),
+];
+
 export default function Members() {
   const [activePast, setActivePast] = useState(0);
-  const [openDept, setOpenDept] = useState(null);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -90,10 +97,10 @@ export default function Members() {
       <div className="page-hero">
         <span className="section-tag reveal-up">Core Team</span>
         <h1 className="page-hero-title reveal-up">
-          The People Who <em>Build</em> BiC
+          The People Who <em>Built</em> BIC
         </h1>
         <p className="page-hero-sub reveal-up">
-          Every great idea needs obsessed people to execute it. Meet the core behind BiC.
+          Not a single weak character.
         </p>
       </div>
 
@@ -101,12 +108,12 @@ export default function Members() {
         <div className="stat-block">
           <div className="stat-number">4<sup>th</sup></div>
           <div className="stat-label">Year Running</div>
-          <div className="stat-desc">BiC has been building the innovation culture at VIT Chennai since 2023.</div>
+          <div className="stat-desc">BIC has been building the innovation culture at VIT Chennai since 2023.</div>
         </div>
         <div className="stat-block">
           <div className="stat-number">{CURRENT.length}</div>
           <div className="stat-label">Core Team 2026–27</div>
-          <div className="stat-desc">The leads running BiC this year, listed below.</div>
+          <div className="stat-desc">The leads running BIC this year, listed below.</div>
         </div>
         <div className="stat-block">
           <div className="stat-number">{DEPARTMENTS.length}</div>
@@ -115,84 +122,24 @@ export default function Members() {
         </div>
       </div>
 
-      {/* Board */}
+      {/* Core — board + department leads together */}
       <div className="team-head reveal-up" style={{ marginTop: 0 }}>
-        <span className="section-tag">Board</span>
-        <h2 className="page-hero-title">The <em>Board</em></h2>
+        <span className="section-tag">Core</span>
+        <h2 className="page-hero-title">The <em>Core</em></h2>
       </div>
-      <div className="board-grid">
-        {BOARD.map((person, i) => (
-          <div key={i} className="board-card reveal-up">
-            <div className="board-frame">
-              <span className="tape" />
-              <div className="board-photo">
-                {BOARD_PHOTOS[person.name] && <img src={BOARD_PHOTOS[person.name]} alt={person.name} loading="lazy" />}
-              </div>
+      <div className="core-grid">
+        {CORE.map((m, i) => (
+          <div key={i} className="core-card reveal-up">
+            <div className="core-photo">
+              {m.photo && <img src={m.photo} alt={m.person.name} loading="lazy" />}
             </div>
-            <div className="board-info">
-              <div className="board-name">{person.name}</div>
-              <div className="board-role">{person.role}</div>
+            <div className="core-text">
+              <div className="core-name">{m.person.name}</div>
+              <div className="core-role">{m.person.role}</div>
+              {m.info && <p className="core-desc"><b>{m.info.title}.</b> {m.info.body}</p>}
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Departments */}
-      <div className="team-head reveal-up">
-        <span className="section-tag">Departments</span>
-        <h2 className="page-hero-title">Our <em>Departments</em></h2>
-        <p className="page-hero-sub">Tap a department to see what it does and who leads it.</p>
-      </div>
-      <div className="dept-list">
-        {DEPARTMENTS.map((dept, i) => {
-          const info = DEPT_INFO[dept];
-          const leads = leadsFor(dept);
-          const open = openDept === dept;
-          return (
-            <div key={dept} className={`dept-item reveal-up ${open ? 'open' : ''}`}>
-              <button
-                className="dept-head"
-                onClick={() => setOpenDept(open ? null : dept)}
-                aria-expanded={open}
-                aria-controls={`dept-panel-${i}`}
-              >
-                <span className="dept-name">{dept}</span>
-                <span className="dept-lead-preview">
-                  {DEPT_PHOTOS[dept] && <img className="dept-lead-mini" src={DEPT_PHOTOS[dept]} alt="" />}
-                  <span>Led by {leads.map((l) => l.name).join(' & ')}</span>
-                </span>
-                <span className="dept-toggle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </span>
-              </button>
-              <div className="dept-panel" id={`dept-panel-${i}`} inert={!open}>
-                <div className="dept-panel-inner">
-                  <div className="dept-panel-body">
-                    <div>
-                      <div className="fc-title">{info.title}</div>
-                      <p className="fc-body">{info.body}</p>
-                    </div>
-                    <div>
-                      {leads.map((lead, j) => (
-                        <div key={j} className="dept-lead">
-                          {DEPT_PHOTOS[dept] && (
-                            <img className="dept-lead-photo" src={DEPT_PHOTOS[dept]} alt={lead.name} loading="lazy" />
-                          )}
-                          <div>
-                            <div className="dept-lead-name">{lead.name}</div>
-                            <div className="dept-lead-role">{lead.role}</div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
       </div>
 
       {/* Past teams */}
