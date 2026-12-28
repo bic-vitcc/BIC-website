@@ -4,7 +4,7 @@ const ITEMS = [
   { label: 'Build · Ship · Repeat', accent: true },
   { label: 'DeFy Hackathon', accent: false },
   { label: '24h Innovation Sprint', accent: false },
-  { label: 'TechnoVIT Events', accent: true },
+  { label: 'Vibrance Events', accent: true },
   { label: 'VIT Chennai', accent: false },
   { label: 'Business × Tech', accent: false },
   { label: 'Join the Community ↗', accent: true },

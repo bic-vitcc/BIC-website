@@ -130,7 +130,7 @@ export default function Events() {
         <span className="section-tag reveal-up">Events</span>
         <h1 className="page-hero-title reveal-up">What We <em>Run</em></h1>
         <p className="page-hero-sub reveal-up">
-          From the flagship hackathon to the TechnoVIT lineup — if there's something to build, learn or pitch, BiC is running it.
+          From the flagship hackathon to the Vibrance lineup — if there's something to build, learn or pitch, BIC is running it.
         </p>
       </div>
 
@@ -138,7 +138,7 @@ export default function Events() {
         <div className="stat-block">
           <div className="stat-number">{DEFY_EDITIONS.length}</div>
           <div className="stat-label">DeFy Editions</div>
-          <div className="stat-desc">Three years of BiC's flagship Web3 × entrepreneurship hackathon.</div>
+          <div className="stat-desc">Three years of BIC's flagship Web3 × entrepreneurship hackathon.</div>
         </div>
         <div className="stat-block">
           <div className="stat-number">24<sup>h</sup></div>
@@ -147,19 +147,19 @@ export default function Events() {
         </div>
         <div className="stat-block">
           <div className="stat-number">{EVENTS.technovit.length}</div>
-          <div className="stat-label">TechnoVIT '26 Events</div>
-          <div className="stat-desc">Flagship entries in this year's TechnoVIT lineup.</div>
+          <div className="stat-label">Vibrance '27 Events</div>
+          <div className="stat-desc">Flagship entries in this year's Vibrance lineup.</div>
         </div>
       </div>
 
       <h2 className="page-hero-title reveal-up" style={{ fontSize: 'clamp(42px,5.4vw,80px)', marginBottom: 26 }}>
-        TechnoVIT <em>'26</em>
+        Vibrance <em>'27</em>
       </h2>
       <div className="events-main-grid reveal-up">
         {EVENTS.technovit.map((ev, i) => (
           <div key={i} className="event-card">
             <div>
-              {ev.chips.map((c, j) => <span key={j} className="event-chip">{c}</span>)}
+              {ev.chips.map((c, j) => <span key={j} className="event-chip">{c.replace('TechnoVIT', 'Vibrance').replace("'26", "'27")}</span>)}
             </div>
             <div className="event-title">{ev.title}</div>
             <div className="event-lead">Student Coordinator: {ev.lead}</div>

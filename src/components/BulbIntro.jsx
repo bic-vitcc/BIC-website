@@ -286,7 +286,7 @@ export default function BulbIntro({ onEnter }) {
           textAlign: 'center',
           userSelect: 'none',
         }}>
-          BiC
+          BIC
         </div>
       )}
 
